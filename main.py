@@ -14,6 +14,12 @@ CALL = (
     "Mastercard and Stripe."
 )
 
+# Entry guardrails: the call must be exactly one sentence, within the
+# 160-character one-line limit, and carry the $65.00 target price.
+assert ". " not in CALL and CALL.endswith("."), "CALL must be one sentence"
+assert 1 <= len(CALL) <= 160, "CALL must be 1-160 characters"
+assert "$65.00" in CALL, "CALL must contain the $65.00 target"
+
 
 def main() -> None:
     out = Path("/output/entry.txt")
